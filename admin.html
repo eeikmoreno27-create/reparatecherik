@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FixLink - Panel técnico</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div>
+        <h1>FixLink</h1>
+        <p class="muted">Panel técnico — administra reparaciones y responde mensajes</p>
+      </div>
+      <div class="right">
+        <input id="adminCodeInput" placeholder="Código técnico" />
+        <button id="btnLogin">Entrar</button>
+      </div>
+    </header>
+
+    <main class="main-grid">
+      <aside class="card small" id="createCard">
+        <h2>Crear / Editar ticket</h2>
+        <form id="ticketForm">
+          <input id="cliente" placeholder="Nombre del cliente" required />
+          <input id="producto" placeholder="Producto (ej: Celular Samsung A10)" required />
+          <textarea id="observaciones" placeholder="Observaciones / parte dañada"></textarea>
+          <input id="precio" placeholder="Precio estimado" />
+
+          <label>Estado</label>
+          <select id="status">
+            <option>En espera</option>
+            <option>En revisión</option>
+            <option>Detenido</option>
+            <option>Listo para recoger</option>
+          </select>
+
+          <input type="file" id="images" accept="image/*" multiple />
+          <input id="motivo" placeholder="Motivo de detención (breve)" />
+
+          <div class="actions">
+            <button type="submit">Guardar</button>
+            <button type="button" id="btnClear">Limpiar</button>
+          </div>
+        </form>
+        <p class="note">Al guardar, se genera un link que puedes compartir: <code>client.html?id=&lt;ticketId&gt;</code></p>
+      </aside>
+
+      <section class="card" id="ticketsCard">
+        <div class="header-row">
+          <h2>Tickets</h2>
+          <div>
+            <select id="filterStatus">
+              <option value="all">Todos</option>
+              <option value="En espera">En espera</option>
+              <option value="En revisión">En revisión</option>
+              <option value="Detenido">Detenido</option>
+              <option value="Listo para recoger">Listo para recoger</option>
+            </select>
+            <button id="btnDeleteAll">Borrar todos</button>
+          </div>
+        </div>
+
+        <div id="ticketsList">Cargando tickets...</div>
+      </section>
+
+      <aside class="card small" id="detailCard">
+        <h2>Detalle / Chat</h2>
+        <div id="detailArea">Selecciona un ticket para ver</div>
+      </aside>
+    </main>
+
+    <footer class="foot muted">Alojamiento: GitHub Pages + Firebase (plan gratuito). Diseñado para móviles.</footer>
+  </div>
+
+  <script type="module" src="firebase.js"></script>
+  <script type="module" src="scripts/admin.js"></script>
+</body>
+</html>
